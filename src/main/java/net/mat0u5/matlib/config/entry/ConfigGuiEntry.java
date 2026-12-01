@@ -35,6 +35,24 @@ public class ConfigGuiEntry {
 			boolean groupShowSidebar,
 			boolean groupOpenByDefault,
 			boolean requiresReload,
+			String defaultValue,
+			List<String> args
+	) {
+		this(configId, key, type, name, description, group, isNew, groupHeader, groupShowSidebar, groupOpenByDefault, requiresReload, false, defaultValue, args);
+	}
+
+	public ConfigGuiEntry(
+			String configId,
+			String key,
+			ConfigType<?> type,
+			String name,
+			String description,
+			String group,
+			boolean isNew,
+			boolean groupHeader,
+			boolean groupShowSidebar,
+			boolean groupOpenByDefault,
+			boolean requiresReload,
 			boolean isCustomBounded,
 			String defaultValue,
 			List<String> args

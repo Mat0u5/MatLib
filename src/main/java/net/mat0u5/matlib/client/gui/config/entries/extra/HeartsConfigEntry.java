@@ -25,6 +25,14 @@ public class HeartsConfigEntry extends IntegerConfigEntry implements ITextFieldA
     private static final String HALF_HEART_SYMBOL = "♡";
     private final boolean isHealthNotHearts;
 
+    public HeartsConfigEntry(ConfigGuiEntry guiEntry, int value, int defaultValue) {
+        this(guiEntry, value, defaultValue, true);
+    }
+
+    public HeartsConfigEntry(ConfigGuiEntry guiEntry, int value, int defaultValue, Integer minValue, Integer maxValue) {
+        this(guiEntry, value, defaultValue, minValue, maxValue, true);
+    }
+
     public HeartsConfigEntry(ConfigGuiEntry guiEntry, int value, int defaultValue, boolean isHealthNotHearts) {
         super(guiEntry, value, defaultValue);
         this.isHealthNotHearts = isHealthNotHearts;

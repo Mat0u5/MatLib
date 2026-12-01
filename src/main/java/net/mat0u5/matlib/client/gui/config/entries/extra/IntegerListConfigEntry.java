@@ -54,6 +54,15 @@ public class IntegerListConfigEntry extends StringListPopupConfigEntry<Integer> 
     }
 
     @Override
+    protected void reloadEntriesRaw(String text) {
+        try {
+            reloadEntries(ConfigTypes.STRING_LIST.parse(text));
+        } catch (Exception e) {
+            setError(TextUtils.formatString("Invalid list: '{}'", text));
+        }
+    }
+
+    @Override
     protected void reloadEntries(List<String> items) {
         if (entries != null) {
             entries.clear();

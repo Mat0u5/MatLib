@@ -152,7 +152,7 @@ public class ConfigurableValue<T> implements ConfigEntry {
 
 	public ConfigurableValue<T> bounded(Integer min, Integer max) {
 		boolean isIntegerList = this.type != null && ConfigTypes.INTEGER_LIST.id().equals(this.type.id());
-		if (!(this.defaultValue instanceof Integer) && !isIntegerList) {
+		if (!holdsType(Integer.class) && !isIntegerList) {
 			throw new IllegalArgumentException("Non-integer config entries cannot be bounded by integers.");
 		}
 		this.isCustomBounded = true;
@@ -162,13 +162,22 @@ public class ConfigurableValue<T> implements ConfigEntry {
 	}
 
 	public ConfigurableValue<T> bounded(Double min, Double max) {
-		if (!(this.defaultValue instanceof Double)) {
+		if (!holdsType(Double.class)) {
 			throw new IllegalArgumentException("Non-double config entries cannot be bounded by doubles.");
 		}
 		this.isCustomBounded = true;
 		minBound = String.valueOf(min);
 		maxBound = String.valueOf(max);
 		return this;
+	}
+
+	private boolean holdsType(Class<?> valueClass) {
+		if (this.defaultValue != null) return valueClass.isInstance(this.defaultValue);
+		if (this.type == null) return false;
+		try {
+			return valueClass.isInstance(this.type.parse("0"));
+		} catch (Exception ignored) {}
+		return false;
 	}
 
 	public T getDefaultValue() {
