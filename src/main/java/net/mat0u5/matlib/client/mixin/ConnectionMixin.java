@@ -3,6 +3,7 @@ package net.mat0u5.matlib.client.mixin;
 import dev.kikugie.fletching_table.annotation.MixinEnvironment;
 import io.netty.channel.ChannelHandlerContext;
 import net.mat0u5.matlib.client.events.ClientLocalPlayerEvents;
+import net.mat0u5.matlib.client.utils.interfaces.IConnection;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
@@ -17,7 +18,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 @Mixin(Connection.class)
 @MixinEnvironment(value = "client", type = MixinEnvironment.Env.CLIENT)
-public class ConnectionMixin {
+public class ConnectionMixin implements IConnection {
     @Unique
     private final AtomicBoolean ml$leaveFired = new AtomicBoolean(false);
 
@@ -35,19 +36,18 @@ public class ConnectionMixin {
         ml$fireLeave();
     }
 
-    @Unique
-    private void ml$fireLeave() {
+    @Override
+    public void ml$fireLeave() {
         Connection connection = (Connection) (Object) this;
         if (connection.getReceiving() != PacketFlow.CLIENTBOUND) return;
         if (connection.getPacketListener() instanceof ClientStatusPacketListener) return;
-        if (!ml$leaveFired.compareAndSet(false, true)) return;
 
         Minecraft client = Minecraft.getInstance();
-        if (client.isSameThread()) {
-            ClientLocalPlayerEvents.LEAVE.invoker().onLeave();
+        if (!client.isSameThread()) {
+            client.execute(this::ml$fireLeave);
+            return;
         }
-        else {
-            client.execute(() -> ClientLocalPlayerEvents.LEAVE.invoker().onLeave());
-        }
+        if (!ml$leaveFired.compareAndSet(false, true)) return;
+        ClientLocalPlayerEvents.LEAVE.invoker().onLeave();
     }
 }
