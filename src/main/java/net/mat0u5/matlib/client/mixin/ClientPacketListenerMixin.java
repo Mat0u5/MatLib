@@ -3,6 +3,7 @@ package net.mat0u5.matlib.client.mixin;
 import dev.kikugie.fletching_table.annotation.MixinEnvironment;
 import net.mat0u5.matlib.client.events.ClientLocalPlayerEvents;
 import net.mat0u5.matlib.client.network.NetworkHandlerClient;
+import net.mat0u5.matlib.client.utils.interfaces.IConnection;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.protocol.game.ClientboundLoginPacket;
@@ -23,6 +24,13 @@ public class ClientPacketListenerMixin {
 	@Inject(method = "handleLogin", at = @At("RETURN"))
 	private void handleServerPlayReady(ClientboundLoginPacket packet, CallbackInfo ci) {
 		ClientLocalPlayerEvents.JOIN.invoker().onJoin(packet);
+	}
+
+	@Inject(method = "close", at = @At("HEAD"))
+	private void fireLeave(CallbackInfo ci) {
+		if (((ClientPacketListener) (Object) this).getConnection() instanceof IConnection connection) {
+			connection.ml$fireLeave();
+		}
 	}
 
 //? if fabric || forge {

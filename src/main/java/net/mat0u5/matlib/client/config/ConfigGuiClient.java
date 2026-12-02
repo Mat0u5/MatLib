@@ -44,7 +44,9 @@ public class ConfigGuiClient implements RegistrableClient {
 		registerEntryFactory(ConfigTypes.BOOLEAN, e -> new BooleanConfigEntry(e, ConfigTypes.BOOLEAN.parse(e.value()), ConfigTypes.BOOLEAN.parse(e.defaultValue)));
 
 		registerEntryFactory(ConfigTypes.INTEGER, e -> new IntegerConfigEntry(e, ConfigTypes.INTEGER.parse(e.value()), ConfigTypes.INTEGER.parse(e.defaultValue)));
-		registerEntryFactory(ConfigTypes.HEARTS, e -> new HeartsConfigEntry(e, ConfigTypes.INTEGER.parse(e.value()), ConfigTypes.INTEGER.parse(e.defaultValue)));
+		registerEntryFactory(ConfigTypes.HEARTS, e -> new HeartsConfigEntry(e, ConfigTypes.INTEGER.parse(e.value()), ConfigTypes.INTEGER.parse(e.defaultValue), true));
+		registerEntryFactory(ConfigTypes.PLAYER_HEALTH, e -> new HeartsConfigEntry(e, ConfigTypes.INTEGER.parse(e.value()), ConfigTypes.INTEGER.parse(e.defaultValue), true));
+		registerEntryFactory(ConfigTypes.PLAYER_HEARTS, e -> new HeartsConfigEntry(e, ConfigTypes.INTEGER.parse(e.value()), ConfigTypes.INTEGER.parse(e.defaultValue), false));
 		registerEntryFactory(ConfigTypes.SECONDS, e -> new SecondsConfigEntry(e, ConfigTypes.INTEGER.parse(e.value()), ConfigTypes.INTEGER.parse(e.defaultValue)));
 		registerEntryFactory(ConfigTypes.NULLABLE_INTEGER, e -> new NullableIntegerConfigEntry(e, ConfigTypes.NULLABLE_INTEGER.parse(e.value()), ConfigTypes.NULLABLE_INTEGER.parse(e.defaultValue)));
 
@@ -54,6 +56,7 @@ public class ConfigGuiClient implements RegistrableClient {
 
 		registerEntryFactory(ConfigTypes.STRING, e -> new StringConfigEntry(e, e.value(), e.defaultValue));
 		registerEntryFactory(ConfigTypes.STRING_LIST, e -> new StringListConfigEntry(e, e.value(), e.defaultValue, e.options().isEmpty() ? null : e.options()));
+		registerEntryFactory(ConfigTypes.INTEGER_LIST, e -> new IntegerListConfigEntry(e, e.value(), e.defaultValue, e.options().isEmpty() ? null : e.options()));
 		registerEntryFactory(ConfigTypes.ITEM_LIST, e -> new ItemListConfigEntry(e, e.value(), e.defaultValue));
 		registerEntryFactory(ConfigTypes.BLOCK_LIST, e -> new BlockListConfigEntry(e, e.value(), e.defaultValue));
 		registerEntryFactory(ConfigTypes.EFFECT_LIST, e -> new EffectListConfigEntry(e, e.value(), e.defaultValue));
@@ -218,13 +221,14 @@ public class ConfigGuiClient implements RegistrableClient {
 	}
 
 	private static ConfigGuiEntry testEntry(String key, String name, String description, ConfigType<?> type, String value) {
-		return new ConfigGuiEntry("matlib:testing", key, type, name, description, "", false, false, true, false, false, value, new ArrayList<>(List.of(value)));
+		return new ConfigGuiEntry("matlib:testing", key, type, name, description, "", false, false, true, false, false, false, value, new ArrayList<>(List.of(value)));
 	}
 
 	public static void addTestingCategory(ConfigScreen.Builder builder) {
 		ConfigScreen.Builder.CategoryBuilder category = builder.addCategory("Testing");
 		category.addEntry(new TextConfigEntry(testEntry("", "Test", "", ConfigTypes.HEADER, "")));
 		category.addEntry(new PercentageConfigEntry(testEntry("id2", "Percentage", "description2", ConfigTypes.PERCENTAGE, "0.5"), 0.5, 0.5));
-		category.addEntry(new HeartsConfigEntry(testEntry("id3", "Hearts", "description3", ConfigTypes.HEARTS, "20"), 20, 20));
+		category.addEntry(new HeartsConfigEntry(testEntry("id3", "Hearts", "description3", ConfigTypes.PLAYER_HEARTS, "10"), 10, 10, false));
+		category.addEntry(new IntegerListConfigEntry(testEntry("id4", "Integer List", "description4", ConfigTypes.INTEGER_LIST, "[1,2,3]"), "[1,2,3]", "[1,2,3]", null));
 	}
 }
