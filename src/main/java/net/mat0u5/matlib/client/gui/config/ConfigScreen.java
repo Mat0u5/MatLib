@@ -106,8 +106,8 @@ public class ConfigScreen extends Screen {
         this.addWidget(this.searchField);
 
         //? if <= 1.20.2 {
-        //this.listWidget = new ConfigListWidget(this.minecraft, this.width, this.height - listTop - FOOTER_HEIGHT, listTop, this.height - FOOTER_HEIGHT, ConfigEntry.PREFFERED_HEIGHT);
-        //?} else {
+        /*this.listWidget = new ConfigListWidget(this.minecraft, this.width, this.height - listTop - FOOTER_HEIGHT, listTop, this.height - FOOTER_HEIGHT, ConfigEntry.PREFFERED_HEIGHT);
+        *///?} else {
         this.listWidget = new ConfigListWidget(this.minecraft, this.width, this.height - listTop - FOOTER_HEIGHT, listTop, ConfigEntry.PREFFERED_HEIGHT);
         //?}
         listWidget.setScreen(this);
@@ -417,16 +417,16 @@ public class ConfigScreen extends Screen {
     //?}
         //? if <= 1.20.2 {
         /*//? if <= 1.20 {
-        //context.setColor(0.25F, 0.25F, 0.25F, 1.0F);
-        //?} else {
+        /^context.setColor(0.25F, 0.25F, 0.25F, 1.0F);
+        ^///?} else {
         context.setColor(0.85F, 0.85F, 0.85F, 1.0F);
         //?}
         RenderUtils.texture(Screen.BACKGROUND_LOCATION, 0, this.height - FOOTER_HEIGHT, this.width, FOOTER_HEIGHT).textureSize(32, 32).extractRenderState(context);
         context.setColor(1.0F, 1.0F, 1.0F, 1.0F);
         *///?}
         //? if <= 26.3 {
-        //super.extractRenderState(context, mouseX, mouseY, tickDelta);
-        //?} else {
+        /*super.extractRenderState(context, mouseX, mouseY, tickDelta);
+        *///?} else {
         super.extractRenderState(context);
         //?}
 
@@ -437,8 +437,8 @@ public class ConfigScreen extends Screen {
         }
 
         //? if <= 26.3 {
-        //this.searchField.extractRenderState(context, mouseX, mouseY, tickDelta);
-        //?} else {
+        /*this.searchField.extractRenderState(context, mouseX, mouseY, tickDelta);
+        *///?} else {
         this.searchField.extractRenderState(context);
         //?}
 
@@ -508,8 +508,8 @@ public class ConfigScreen extends Screen {
             }
         }
         //? if <= 1.21.6 {
-        //return super.mouseClicked(mouseX, mouseY, button);
-        //?} else {
+        /*return super.mouseClicked(mouseX, mouseY, button);
+        *///?} else {
         return super.mouseClicked(click, doubled);
         //?}
     }
@@ -538,8 +538,8 @@ public class ConfigScreen extends Screen {
         }
 
         //? if <= 1.21.6 {
-        //return super.keyPressed(keyCode, scanCode, modifiers);
-        //?} else {
+        /*return super.keyPressed(keyCode, scanCode, modifiers);
+        *///?} else {
         return super.keyPressed(keyInput);
         //?}
     }

@@ -165,8 +165,8 @@ public abstract class Command {
     // Re-evaluated on every request
     public static SuggestionProvider<CommandSourceStack> suggestList(Supplier<? extends Iterable<String>> suggestions) {
         //? if <= 26.3 {
-        //return suggestCustom(builder -> SharedSuggestionProvider.suggest(suggestions.get(), builder));
-         //?} else {
+        /*return suggestCustom(builder -> SharedSuggestionProvider.suggest(suggestions.get(), builder));
+         *///?} else {
         return suggestCustom(builder -> SuggestionContext.suggest(suggestions.get(), builder));
         //?}
     }
@@ -174,8 +174,8 @@ public abstract class Command {
     // Re-evaluated on every request
     public static SuggestionProvider<CommandSourceStack> suggestCustom(Function<SuggestionsBuilder, CompletableFuture<Suggestions>> provider) {
         //? if <= 26.3 {
-        //return (context, builder) -> provider.apply(builder);
-         //?} else {
+        /*return (context, builder) -> provider.apply(builder);
+         *///?} else {
         return SuggestionProviders.serverOnly((server, context, builder) -> provider.apply(builder));
         //?}
     }

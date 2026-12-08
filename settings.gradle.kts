@@ -50,8 +50,8 @@ stonecutter {
 		fun env(variable: String): String? {
 			val value = System.getenv(variable)
 			if (value != null) return value
-			//if (variable == "GRADLE_ONLY_SNAPSHOT" && currentBranch == "snapshot") return "true"
-			//if (variable.startsWith("GRADLE_ONLY_") && currentBranch == "main") return "false"
+			if (variable == "GRADLE_ONLY_SNAPSHOT" && currentBranch == "snapshot") return "true"
+			if (variable.startsWith("GRADLE_ONLY_") && currentBranch == "main") return "false"
 
 			val envFile = java.io.File(settingsRootDir, ".env")
 			if (envFile.exists()) {

@@ -105,10 +105,10 @@ public abstract class DefaultScreen extends Screen {
     //~ renames_26_1_volatile
     @Override
     //? if <= 1.20 {
-    //public void extractBackground(GuiGraphicsExtractor context) {}
-    //?} else if <= 26.3 {
-    //public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float tickDelta) {}
-    //?} else {
+    /*public void extractBackground(GuiGraphicsExtractor context) {}
+    *///?} else if <= 26.3 {
+    /*public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float tickDelta) {}
+    *///?} else {
     public void extractBackground(GuiGraphicsExtractor context) {}
     //?}
     //~ !renames_26_1_volatile
@@ -185,8 +185,8 @@ public abstract class DefaultScreen extends Screen {
         if (allowCloseButton()) renderClose(context, mouseX, mouseY);
     //~ renames_26_1_volatile
         //? if <= 26.3 {
-        //super.extractRenderState(context, mouseX, mouseY, tickDelta);
-        //?} else {
+        /*super.extractRenderState(context, mouseX, mouseY, tickDelta);
+        *///?} else {
         super.extractRenderState(context);
         //?}
     }

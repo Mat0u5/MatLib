@@ -33,8 +33,8 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.Identifier;
 
 //? if <= 1.20.3 {
-//import java.util.function.Function;
-//?} else {
+/*import java.util.function.Function;
+*///?} else {
 import net.minecraft.network.RegistryFriendlyByteBuf;
 //?}
 //? if > 1.20.5
@@ -140,8 +140,8 @@ public class MatLibNetworkHandlerServer implements RegistrableServer {
 
 		if (!result.passes()) {
 			//? if <= 1.20.5 {
-			//player.connection.disconnect(Component.literal(result.getError()));
-			 //?} else {
+			/*player.connection.disconnect(Component.literal(result.getError()));
+			 *///?} else {
 			player.connection.disconnect(new DisconnectionDetails(Component.literal(result.getError())));
 			//?}
 			return;

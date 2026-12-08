@@ -13,10 +13,10 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @MixinEnvironment(type = MixinEnvironment.Env.MAIN)
 public interface ServerLoginPacketListenerImplAccessor {
     //? if <= 1.20 {
-    //@Accessor("gameProfile")
-    //?} else if <= 26.3 {
-    //@Accessor("authenticatedProfile")
-    //?} else {
+    /*@Accessor("gameProfile")
+    *///?} else if <= 26.3 {
+    /*@Accessor("authenticatedProfile")
+    *///?} else {
     @Accessor("resolvedUserProfile")
     //?}
     GameProfile getGameProfile();

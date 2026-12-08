@@ -127,8 +127,8 @@ public abstract class ConfigEntry {
             resetButton.active = canReset();
             //~ renames_26_1_volatile
             //? if <= 26.3 {
-            //resetButton.extractRenderState(context, mouseX, mouseY, tickDelta);
-            //?} else {
+            /*resetButton.extractRenderState(context, mouseX, mouseY, tickDelta);
+            *///?} else {
             resetButton.extractRenderState(context);
             //?}
             //~ !renames_26_1_volatile
@@ -139,8 +139,8 @@ public abstract class ConfigEntry {
             if (isHovered) {
                 Component errorText = TextUtils.format("§cERROR:\n{}",getErrorMessage());
                 //? if <= 1.21.5 {
-                //context.renderTooltip(textRenderer, textRenderer.split(errorText, MAX_DESCRIPTION_WIDTH), DefaultTooltipPositioner.INSTANCE, mouseX, mouseY);
-                 //?} else {
+                /*context.renderTooltip(textRenderer, textRenderer.split(errorText, MAX_DESCRIPTION_WIDTH), DefaultTooltipPositioner.INSTANCE, mouseX, mouseY);
+                 *///?} else {
                 context.setTooltipForNextFrame(textRenderer, textRenderer.split(errorText, MAX_DESCRIPTION_WIDTH), DefaultTooltipPositioner.INSTANCE, mouseX, mouseY, false);
                 //?}
             }
@@ -150,8 +150,8 @@ public abstract class ConfigEntry {
             if (isHovered) {
                 Component warnText = TextUtils.format("§eWARN:\n{}",getWarnMessage());
                 //? if <= 1.21.5 {
-                //context.renderTooltip(textRenderer, textRenderer.split(warnText, MAX_DESCRIPTION_WIDTH), DefaultTooltipPositioner.INSTANCE, mouseX, mouseY);
-                //?} else {
+                /*context.renderTooltip(textRenderer, textRenderer.split(warnText, MAX_DESCRIPTION_WIDTH), DefaultTooltipPositioner.INSTANCE, mouseX, mouseY);
+                *///?} else {
                 context.setTooltipForNextFrame(textRenderer, textRenderer.split(warnText, MAX_DESCRIPTION_WIDTH), DefaultTooltipPositioner.INSTANCE, mouseX, mouseY, false);
                 //?}
             }
@@ -161,8 +161,8 @@ public abstract class ConfigEntry {
                 mouseY >= labelY && mouseY <= labelY + textRenderer.lineHeight) {
                 Component descriptionText = getDisplayName().withStyle(ChatFormatting.UNDERLINE).append("§r\n"+description);
                 //? if <= 1.21.5 {
-                //context.renderTooltip(textRenderer, textRenderer.split(descriptionText, MAX_DESCRIPTION_WIDTH), DefaultTooltipPositioner.INSTANCE, mouseX, mouseY);
-                 //?} else {
+                /*context.renderTooltip(textRenderer, textRenderer.split(descriptionText, MAX_DESCRIPTION_WIDTH), DefaultTooltipPositioner.INSTANCE, mouseX, mouseY);
+                 *///?} else {
                 context.setTooltipForNextFrame(textRenderer, textRenderer.split(descriptionText, MAX_DESCRIPTION_WIDTH), DefaultTooltipPositioner.INSTANCE, mouseX, mouseY, false);
                 //?}
             }

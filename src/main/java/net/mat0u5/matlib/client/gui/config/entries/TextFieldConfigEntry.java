@@ -67,8 +67,8 @@ public abstract class TextFieldConfigEntry extends ConfigEntry {
         textField.setY(getTextFieldPosY(y, height));
         //~ renames_26_1_volatile
         //? if <= 26.3 {
-        //textField.extractRenderState(context, mouseX, mouseY, tickDelta);
-        //?} else {
+        /*textField.extractRenderState(context, mouseX, mouseY, tickDelta);
+        *///?} else {
         textField.extractRenderState(context);
         //?}
         //~ !renames_26_1_volatile

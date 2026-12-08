@@ -22,10 +22,10 @@ import java.util.concurrent.ConcurrentHashMap;
 import static net.mat0u5.matlib.MatLib.server;
 
 //? neoforge && <= 1.20.3 {
-//import net.mat0u5.matlib.network.packets.HandshakePayload;
-//?} else if neoforge {
-//import net.neoforged.neoforge.network.registration.NetworkRegistry;
-//?}
+/*import net.mat0u5.matlib.network.packets.HandshakePayload;
+*///?} else if neoforge {
+/*import net.neoforged.neoforge.network.registration.NetworkRegistry;
+*///?}
 //? if <= 1.20 {
 /*import io.netty.buffer.Unpooled;
 import net.minecraft.network.protocol.game.ClientboundCustomPayloadPacket;
@@ -120,8 +120,8 @@ public class NetworkHandlerServer {
 
 		Connection connection = ((ServerLoginPacketListenerImplAccessor) handler).getConnection();
 		//? if <= 1.20 {
-		//connection.send(new ClientboundCustomQueryPacket(transactionId, id, new FriendlyByteBuf(Unpooled.buffer())));
-		//?} else {
+		/*connection.send(new ClientboundCustomQueryPacket(transactionId, id, new FriendlyByteBuf(Unpooled.buffer())));
+		*///?} else {
 		connection.send(new ClientboundCustomQueryPacket(transactionId, new DiscardedQueryPayload(id)));
 		//?}
 	}

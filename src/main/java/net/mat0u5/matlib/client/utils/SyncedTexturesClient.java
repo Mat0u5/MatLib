@@ -18,8 +18,8 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 //? if <= 26.3 {
-//import net.minecraft.client.renderer.texture.DynamicTexture;
-//?} else {
+/*import net.minecraft.client.renderer.texture.DynamicTexture;
+*///?} else {
 import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.client.renderer.texture.ExternalTextureProvider;
 //?}
@@ -61,16 +61,16 @@ public class SyncedTexturesClient implements RegistrableClient {
 			}
 
 			//? if <= 1.21.4 {
-			//DynamicTexture texture = new DynamicTexture(image);
-			//?} else if <= 26.3 {
-			//DynamicTexture texture = new DynamicTexture(() -> name, image);
-			//?} else {
+			/*DynamicTexture texture = new DynamicTexture(image);
+			*///?} else if <= 26.3 {
+			/*DynamicTexture texture = new DynamicTexture(() -> name, image);
+			*///?} else {
 			TextureResources texture = TextureResources.from2dImage(() -> name, image);
 			//?}
 			removeTexture(folderId, name);
 			//? if <= 26.3 {
-			//Minecraft.getInstance().getTextureManager().register(textureId, texture);
-			//?} else {
+			/*Minecraft.getInstance().getTextureManager().register(textureId, texture);
+			*///?} else {
 			Minecraft.getInstance().getTextureManager().registerProvider(textureId, new ExternalTextureProvider(texture));
 			//?}
 			textures.computeIfAbsent(folderId, key -> new ConcurrentHashMap<>()).put(name, textureId);
