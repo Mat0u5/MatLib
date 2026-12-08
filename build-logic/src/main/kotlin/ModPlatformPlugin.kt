@@ -747,12 +747,5 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 			replace ("RenderPipelines.GUI_TEXTURED", "GuiPipeline.TEXTURED")
 			replace ("RenderPipelines.VIGNETTE", "GuiPipeline.VIGNETTE")
 		}
-		stonecutter.replacements.string(stonecutter.eval(stonecutter.current.version, ">=26.4"), "renames_26_4_volatile") {
-			replace ("extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float tickDelta)", "extractRenderState(GuiGraphicsExtractor context)")
-			replace ("extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float tickDelta)", "extractBackground(GuiGraphicsExtractor context)")
-			replace ("extractListItems(GuiGraphicsExtractor context, int mouseX, int mouseY, float tickDelta)", "extractListItems(GuiGraphicsExtractor context)")
-			replace ("extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, float tickDelta)", "extractContent(GuiGraphicsExtractor context)")
-			replace ("extractRenderState(context, mouseX, mouseY, tickDelta)", "extractRenderState(context)")
-		}
 	}
 }

@@ -53,17 +53,18 @@ public class ConfigListWidget extends ObjectSelectionList<ConfigListWidget.Confi
     //? if < 1.20.5 {
     /*@Override
     public void renderList(GuiGraphicsExtractor context, int mouseX, int mouseY, float tickDelta) {
+    *///?} else if <= 26.3 {
+    /*@Override
+    //~ renames_26_1_volatile
+    protected void extractListItems(GuiGraphicsExtractor context, int mouseX, int mouseY, float tickDelta) {
+    //~ !renames_26_1_volatile
     *///?} else {
     @Override
-    //~ renames_26_1_volatile, renames_26_4_volatile
     protected void extractListItems(GuiGraphicsExtractor context) {
-    //~ !renames_26_1_volatile, !renames_26_4_volatile
-    //?}
-        //? if >= 26.4 {
         int mouseX = context.mouseX();
         int mouseY = context.mouseY();
         float tickDelta = context.partialTicks();
-        //?}
+    //?}
         //? if <= 1.21.2 {
         //int maxScroll = getMaxScroll();
         //?} else {
@@ -98,7 +99,7 @@ public class ConfigListWidget extends ObjectSelectionList<ConfigListWidget.Confi
                         mouseY >= currentY && mouseY < currentY + entryHeight;
 
                 //? if <= 1.21.6 {
-                //entry.render(context, i, currentY, entryLeft, entryWidth, entryHeight, mouseX, mouseY, hovered, delta);
+                //entry.render(context, i, currentY, entryLeft, entryWidth, entryHeight, mouseX, mouseY, hovered, tickDelta);
                 //?} else {
                 entry.setX(entryLeft);
                 entry.setY(currentY);

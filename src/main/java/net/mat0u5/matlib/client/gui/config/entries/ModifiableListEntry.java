@@ -47,9 +47,13 @@ public abstract class ModifiableListEntry extends EmptyConfigEntry {
     public void renderMiddleEntryExtras(GuiGraphicsExtractor context, int x, int y, int width, int height, int mouseX, int mouseY, boolean hovered, float tickDelta) {
         deleteEntryButton.setX(x+5);
         deleteEntryButton.setY(y+2);
-        //~ renames_26_1_volatile, renames_26_4_volatile
+        //~ renames_26_1_volatile
+        //? if <= 26.3 {
+        //deleteEntryButton.extractRenderState(context, mouseX, mouseY, tickDelta);
+        //?} else {
         deleteEntryButton.extractRenderState(context);
-        //~ !renames_26_1_volatile, !renames_26_4_volatile
+        //?}
+        //~ !renames_26_1_volatile
     }
 
     protected abstract void renderMainEntry(GuiGraphicsExtractor context, int x, int y, int width, int height, int mouseX, int mouseY, boolean hovered, float tickDelta);
@@ -58,9 +62,13 @@ public abstract class ModifiableListEntry extends EmptyConfigEntry {
         addEntryButton.setX(x+10);
         addEntryButton.setY(y+2);
         if (isLast()) {
-            //~ renames_26_1_volatile, renames_26_4_volatile
+            //~ renames_26_1_volatile
+            //? if <= 26.3 {
+            //addEntryButton.extractRenderState(context, mouseX, mouseY, tickDelta);
+            //?} else {
             addEntryButton.extractRenderState(context);
-            //~ !renames_26_1_volatile, !renames_26_4_volatile
+            //?}
+            //~ !renames_26_1_volatile
         }
     }
 

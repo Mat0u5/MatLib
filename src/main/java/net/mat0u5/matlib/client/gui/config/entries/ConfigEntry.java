@@ -125,9 +125,13 @@ public abstract class ConfigEntry {
             resetButton.setX(resetButtonX);
             resetButton.setY(y + RESET_BUTTON_OFFSET_Y + additionalResetButtonOffsetY());
             resetButton.active = canReset();
-            //~ renames_26_1_volatile, renames_26_4_volatile
+            //~ renames_26_1_volatile
+            //? if <= 26.3 {
+            //resetButton.extractRenderState(context, mouseX, mouseY, tickDelta);
+            //?} else {
             resetButton.extractRenderState(context);
-            //~ !renames_26_1_volatile, !renames_26_4_volatile
+            //?}
+            //~ !renames_26_1_volatile
         }
 
         if (hasError()) {

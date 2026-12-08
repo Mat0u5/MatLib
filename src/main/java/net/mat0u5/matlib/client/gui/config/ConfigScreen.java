@@ -406,13 +406,15 @@ public class ConfigScreen extends Screen {
         }
     }
 
-    //~ renames_26_1_volatile, renames_26_4_volatile
+    //~ renames_26_1_volatile
     @Override
+    //? if <= 26.3 {
+    /*public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float tickDelta) {
+    *///?} else {
     public void extractRenderState(GuiGraphicsExtractor context) {
-        //? if >= 26.4 {
         int mouseX = context.mouseX();
         int mouseY = context.mouseY();
-        //?}
+    //?}
         //? if <= 1.20.2 {
         /*//? if <= 1.20 {
         //context.setColor(0.25F, 0.25F, 0.25F, 1.0F);
@@ -422,7 +424,11 @@ public class ConfigScreen extends Screen {
         RenderUtils.texture(Screen.BACKGROUND_LOCATION, 0, this.height - FOOTER_HEIGHT, this.width, FOOTER_HEIGHT).textureSize(32, 32).extractRenderState(context);
         context.setColor(1.0F, 1.0F, 1.0F, 1.0F);
         *///?}
+        //? if <= 26.3 {
+        //super.extractRenderState(context, mouseX, mouseY, tickDelta);
+        //?} else {
         super.extractRenderState(context);
+        //?}
 
         context.centeredText(this.font, this.title, this.width / 2, HEADER_TITLE_Y, TextColors.WHITE);
 
@@ -430,7 +436,11 @@ public class ConfigScreen extends Screen {
             this.renderCategoryTabs(context, mouseX, mouseY);
         }
 
+        //? if <= 26.3 {
+        //this.searchField.extractRenderState(context, mouseX, mouseY, tickDelta);
+        //?} else {
         this.searchField.extractRenderState(context);
+        //?}
 
         updateButtonStates();
         if (this.hasErrors()) {
@@ -458,7 +468,7 @@ public class ConfigScreen extends Screen {
             context.centeredText(this.font, categoryName, tabX + tabWidth / 2, tabY + HEADER_CATEGORY_NAME_OFFSET_Y, textColor);
         }
     }
-    //~ !renames_26_1_volatile, !renames_26_4_volatile
+    //~ !renames_26_1_volatile
 
     //? if <= 1.21.6 {
     /*@Override

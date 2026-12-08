@@ -35,9 +35,13 @@ public abstract class ButtonConfigEntry extends ConfigEntry {
         int entryWidth = getEntryContentWidth(width);
         button.setX(getButtonPosX(x, entryWidth));
         button.setY(getButtonPosY(y, height));
-        //~ renames_26_1_volatile, renames_26_4_volatile
+        //~ renames_26_1_volatile
+        //? if <= 26.3 {
+        //button.extractRenderState(context, mouseX, mouseY, tickDelta);
+        //?} else {
         button.extractRenderState(context);
-        //~ !renames_26_1_volatile, !renames_26_4_volatile
+        //?}
+        //~ !renames_26_1_volatile
     }
 
     protected int getButtonPosX(int x, int entryWidth) {
