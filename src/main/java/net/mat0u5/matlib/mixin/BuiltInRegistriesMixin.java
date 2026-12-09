@@ -31,7 +31,7 @@ public class BuiltInRegistriesMixin {
         MatLib.onRegister();
     }
 *///?} else {
-	@Inject(method = "freeze", at = @At("HEAD"))
+	@Inject(method = "createContents", at = @At("TAIL"))
 	private void registerPreFreeze(CallbackInfo ci) {
 		BuiltinRegistryBuilder bulider = (BuiltinRegistryBuilder) (Object) this;
 		if (!bulider.registry.key().identifier().equals(Registries.ROOT_REGISTRY_NAME)) { // Filters out ClientRegistries.ROOT_REGISTRY_NAME
