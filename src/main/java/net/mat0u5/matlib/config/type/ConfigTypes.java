@@ -1,5 +1,7 @@
 package net.mat0u5.matlib.config.type;
 
+import net.mat0u5.matlib.utils.other.IntegerRange;
+
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -29,6 +31,17 @@ public final class ConfigTypes {
 	public static final ConfigType<Integer> PLAYER_HEARTS = withId("player_hearts", INTEGER);
 
 	public static final ConfigType<Integer> SECONDS = withId("seconds", INTEGER);
+	public static final ConfigType<IntegerRange> INTEGER_RANGE = new ConfigType<>() {
+		public IntegerRange parse(String raw) {
+			return IntegerRange.parse(raw);
+		}
+		public String serialize(IntegerRange value) {
+			return value.toString();
+		}
+		public String id() {
+			return "integer_range";
+		}
+	};
 	public static final ConfigType<Integer> NULLABLE_INTEGER = fromParser("nullable_integer", str -> {
 		try {
 			return Integer.parseInt(str);
@@ -175,6 +188,7 @@ public final class ConfigTypes {
 		if (defaultValue instanceof Double) return (ConfigType<T>) DOUBLE;
 		if (defaultValue instanceof Boolean) return (ConfigType<T>) BOOLEAN;
 		if (defaultValue instanceof String) return (ConfigType<T>) STRING;
+		if (defaultValue instanceof IntegerRange) return (ConfigType<T>) INTEGER_RANGE;
 		if (defaultValue instanceof Enum<?> e) return (ConfigType<T>) enumOf((Class) e.getDeclaringClass());
 		throw new IllegalArgumentException("Failed to detect Config Type for " + defaultValue.getClass().getName() + ". Set one directly.");
 	}

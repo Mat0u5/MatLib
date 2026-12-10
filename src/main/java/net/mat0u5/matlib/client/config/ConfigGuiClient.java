@@ -48,6 +48,7 @@ public class ConfigGuiClient implements RegistrableClient {
 		registerEntryFactory(ConfigTypes.PLAYER_HEALTH, e -> new HeartsConfigEntry(e, ConfigTypes.INTEGER.parse(e.value()), ConfigTypes.INTEGER.parse(e.defaultValue), true));
 		registerEntryFactory(ConfigTypes.PLAYER_HEARTS, e -> new HeartsConfigEntry(e, ConfigTypes.INTEGER.parse(e.value()), ConfigTypes.INTEGER.parse(e.defaultValue), false));
 		registerEntryFactory(ConfigTypes.SECONDS, e -> new SecondsConfigEntry(e, ConfigTypes.INTEGER.parse(e.value()), ConfigTypes.INTEGER.parse(e.defaultValue)));
+		registerEntryFactory(ConfigTypes.INTEGER_RANGE, e -> new IntegerRangeConfigEntry(e, e.value(), e.defaultValue));
 		registerEntryFactory(ConfigTypes.NULLABLE_INTEGER, e -> new NullableIntegerConfigEntry(e, ConfigTypes.NULLABLE_INTEGER.parse(e.value()), ConfigTypes.NULLABLE_INTEGER.parse(e.defaultValue)));
 
 		registerEntryFactory(ConfigTypes.DOUBLE, e -> new DoubleConfigEntry(e, ConfigTypes.DOUBLE.parse(e.value()), ConfigTypes.DOUBLE.parse(e.defaultValue)));
@@ -230,5 +231,6 @@ public class ConfigGuiClient implements RegistrableClient {
 		category.addEntry(new PercentageConfigEntry(testEntry("id2", "Percentage", "description2", ConfigTypes.PERCENTAGE, "0.5"), 0.5, 0.5));
 		category.addEntry(new HeartsConfigEntry(testEntry("id3", "Hearts", "description3", ConfigTypes.PLAYER_HEARTS, "10"), 10, 10, false));
 		category.addEntry(new IntegerListConfigEntry(testEntry("id4", "Integer List", "description4", ConfigTypes.INTEGER_LIST, "[1,2,3]"), "[1,2,3]", "[1,2,3]", null));
+		category.addEntry(new IntegerRangeConfigEntry(testEntry("id5", "Integer Range", "description5", ConfigTypes.INTEGER_RANGE, "1-3"), "1-3", "1-3"));
 	}
 }

@@ -151,8 +151,8 @@ public class ConfigurableValue<T> implements ConfigEntry {
 	}
 
 	public ConfigurableValue<T> bounded(Integer min, Integer max) {
-		boolean isIntegerList = this.type != null && ConfigTypes.INTEGER_LIST.id().equals(this.type.id());
-		if (!holdsType(Integer.class) && !isIntegerList) {
+		boolean isIntegerBased = this.type != null && (ConfigTypes.INTEGER_LIST.id().equals(this.type.id()) || ConfigTypes.INTEGER_RANGE.id().equals(this.type.id()));
+		if (!holdsType(Integer.class) && !isIntegerBased) {
 			throw new IllegalArgumentException("Non-integer config entries cannot be bounded by integers.");
 		}
 		this.isCustomBounded = true;

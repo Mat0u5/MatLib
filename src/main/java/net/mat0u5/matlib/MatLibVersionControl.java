@@ -28,17 +28,18 @@ public class MatLibVersionControl implements VersionTrackedMod {
 	 *   1.0.1.4
 	 *   1.0.1.5	 -	 1.0.1.8
 	 *   1.0.2  	 -	 1.0.2.1
-	 *   1.0.2.2  	 -	 *
+	 *   1.0.2.2
+	 *   1.0.2.3  	 -	 *
 	 */
 	@Override
 	public VersionCompatibility clientCompatibility() {
 		// This is the version that the SERVER needs to have for the current client.
-		return VersionCompatibility.min("1.0.2.2");
+		return VersionCompatibility.min("1.0.2.3");
 	}
 
 	@Override
 	public VersionCompatibility serverCompatibility() {
 		// This is the version that the CLIENT needs to have for the current server.
-		return VersionCompatibility.min("1.0.2.2");
+		return VersionCompatibility.min("1.0.2.3");
 	}
 }
