@@ -623,4 +623,11 @@ public class PlayerUtils implements RegistrableServer {
 		}
 		return Component.literal(getNameFromUUIDOrRaw(uuid));
 	}
+
+	/**
+	 * Ticks a player as if they took damage.
+	 */
+	public static void damageTick(ServerPlayer player) {
+		getPlayerServerLevel(player).broadcastDamageEvent(player, player.damageSources().generic());
+	}
 }

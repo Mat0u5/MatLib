@@ -19,6 +19,7 @@ public class ConfigGuiEntry {
 	public boolean groupShowSidebar;
 	public boolean groupOpenByDefault;
 	public boolean requiresReload;
+	public boolean isCustomBounded;
 	public String defaultValue;
 	public List<String> args;
 
@@ -37,6 +38,25 @@ public class ConfigGuiEntry {
 			String defaultValue,
 			List<String> args
 	) {
+		this(configId, key, type, name, description, group, isNew, groupHeader, groupShowSidebar, groupOpenByDefault, requiresReload, false, defaultValue, args);
+	}
+
+	public ConfigGuiEntry(
+			String configId,
+			String key,
+			ConfigType<?> type,
+			String name,
+			String description,
+			String group,
+			boolean isNew,
+			boolean groupHeader,
+			boolean groupShowSidebar,
+			boolean groupOpenByDefault,
+			boolean requiresReload,
+			boolean isCustomBounded,
+			String defaultValue,
+			List<String> args
+	) {
 		this.configId = configId;
 		this.key = key;
 		this.type = type;
@@ -48,6 +68,7 @@ public class ConfigGuiEntry {
 		this.groupShowSidebar = groupShowSidebar;
 		this.groupOpenByDefault = groupOpenByDefault;
 		this.requiresReload = requiresReload;
+		this.isCustomBounded = isCustomBounded;
 		this.defaultValue = defaultValue;
 		this.args = args;
 	}
@@ -58,12 +79,15 @@ public class ConfigGuiEntry {
 	}
 
 	public List<String> options() {
-		return args.isEmpty() ? List.of() : args.subList(1, args.size());
+		// args = [value, (min, max if custom bounded), additional args..., type options...]
+		int start = isCustomBounded ? 3 : 1;
+		return args.size() <= start ? List.of() : args.subList(start, args.size());
 	}
 
 	public static ConfigGuiEntry fromValue(String configId, ConfigurableValue<?> value) {
 		List<String> args = new ArrayList<>();
 		args.add(value.getAsString());
+		args.addAll(value.getAdditionalArgs());
 		args.addAll(value.getType().options());
 		return new ConfigGuiEntry(
 				configId,
@@ -77,6 +101,7 @@ public class ConfigGuiEntry {
 				value.groupShowSidebar(),
 				value.groupOpenByDefault(),
 				value.requiresReload(),
+				value.isCustomBounded(),
 				value.getDefaultAsString(),
 				args
 		);
@@ -95,6 +120,7 @@ public class ConfigGuiEntry {
 				header.groupShowSidebar(),
 				header.groupOpenByDefault(),
 				false,
+				false,
 				"",
 				List.of()
 		);
@@ -111,6 +137,7 @@ public class ConfigGuiEntry {
 				false,
 				false,
 				true,
+				false,
 				false,
 				false,
 				"",
@@ -135,6 +162,7 @@ public class ConfigGuiEntry {
 		out.add(String.valueOf(groupShowSidebar));
 		out.add(String.valueOf(groupOpenByDefault));
 		out.add(String.valueOf(requiresReload));
+		out.add(String.valueOf(isCustomBounded));
 		out.add(defaultValue);
 		out.addAll(args);
 		return out;
@@ -153,6 +181,7 @@ public class ConfigGuiEntry {
 		boolean groupShowSidebar = Boolean.parseBoolean(in.next());
 		boolean groupOpenByDefault = Boolean.parseBoolean(in.next());
 		boolean requiresReload = Boolean.parseBoolean(in.next());
+		boolean isCustomBounded = Boolean.parseBoolean(in.next());
 		String defaultValue = in.next();
 		List<String> args = new ArrayList<>();
 		in.forEachRemaining(args::add);
@@ -168,6 +197,7 @@ public class ConfigGuiEntry {
 				groupShowSidebar,
 				groupOpenByDefault,
 				requiresReload,
+				isCustomBounded,
 				defaultValue,
 				args
 		);
