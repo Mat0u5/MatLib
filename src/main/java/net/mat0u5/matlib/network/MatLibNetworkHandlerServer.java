@@ -158,32 +158,60 @@ public class MatLibNetworkHandlerServer implements RegistrableServer {
 
 		boolean understood = false;
 		List<String> modIds = new ArrayList<>();
+		List<String> modVersions = null;
+		List<String> modReadableNames = null;
 
 		if (data != null) {
 			try {
 				if (data.isReadable()) {
 					understood = data.readBoolean();
-					int modCount = data.readInt();
-					for (int i = 0; i < modCount; i++) {
-						modIds.add(data.readUtf());
-					}
+					modIds = readStringList(data);
+				}
+
+				// Only 1.0.2.2+ send this data
+				if (data.isReadable()) {
+					modVersions = readStringList(data);
+					modReadableNames = readStringList(data);
 				}
 			} catch (Exception e) {
 				MatLib.LOGGER.error("Failed to read pre-login handshake packet", e);
+				modVersions = null;
+				modReadableNames = null;
 			}
 		}
 
-		handlePreLogin(understood, modIds, handler);
+		handlePreLogin(understood, modIds, modVersions, modReadableNames, handler);
 		return true;
 	}
 
+	private static List<String> readStringList(FriendlyByteBuf data) {
+		List<String> result = new ArrayList<>();
+		int count = data.readInt();
+		for (int i = 0; i < count; i++) {
+			result.add(data.readUtf());
+		}
+		return result;
+	}
+
 	public static void handlePreLogin(boolean understood, List<String> modIds, ServerLoginPacketListenerImpl handler) {
+		handlePreLogin(understood, modIds, null, null, handler);
+	}
+
+	public static void handlePreLogin(boolean understood, List<String> modIds, List<String> modVersions, List<String> modReadableNames, ServerLoginPacketListenerImpl handler) {
 		if (!understood && !modIds.isEmpty()) {
 			understood = true;
 		}
 		GameProfile profile = ((ServerLoginPacketListenerImplAccessor) handler).getGameProfile();
 		UUID uuid = OtherUtils.profileId(profile);
 		String username = OtherUtils.profileName(profile);
+
+		VersionCompatibility.Result result = MatLibNetworkHandlerCommon.getPreLoginCompatibilityResult(modIds, modVersions, modReadableNames);
+		if (!result.passes()) {
+			MatLib.LOGGER.info("Disconnecting " + username + " at pre-login: " + result.getError().replace("\n", " "));
+			handler.disconnect(Component.literal(result.getError()));
+			return;
+		}
+
 		if (uuid != null) preLoginHandshakes.put(uuid, modIds);
 
 		if (understood) {

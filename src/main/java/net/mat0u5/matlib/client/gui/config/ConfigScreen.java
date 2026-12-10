@@ -250,7 +250,12 @@ public class ConfigScreen extends Screen {
             if (entry instanceof GroupConfigEntry<?> group) {
                 List<ConfigEntry> qualifyingChildren = buildSearchResults(group.getChildEntries(), query);
 
-                if (!qualifyingChildren.isEmpty()) {
+                if (matchesSearch(group.getMainEntry(), query)) {
+                    // If the header itself is a value
+                    group.setSearchFilter(qualifyingChildren);
+                    result.add(group);
+                }
+                else if (!qualifyingChildren.isEmpty()) {
                     boolean hasQualifyingSubGroup = qualifyingChildren.stream()
                             .anyMatch(c -> c instanceof GroupConfigEntry);
                     long leafMatches = qualifyingChildren.stream()
@@ -258,18 +263,19 @@ public class ConfigScreen extends Screen {
                             .count();
 
                     if (hasQualifyingSubGroup || leafMatches >= 2) {
-                        // Group qualifies: show it with only its matching children
                         group.setSearchFilter(qualifyingChildren);
                         result.add(group);
-                    } else {
-                        // Only 1 leaf match, no qualifying sub-group: surface flat
+                    }
+                    else {
                         group.clearSearchFilter();
                         result.addAll(qualifyingChildren);
                     }
-                } else {
+                }
+                else {
                     group.clearSearchFilter();
                 }
-            } else {
+            }
+            else {
                 if (matchesSearch(entry, query)) {
                     result.add(entry);
                 }

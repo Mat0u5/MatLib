@@ -30,6 +30,23 @@ public class MatLibNetworkHandlerCommon {
 		return VersionCompatibility.Result.PASS;
 	}
 
+	public static VersionCompatibility.Result getPreLoginCompatibilityResult(List<String> modIds, List<String> modVersions, List<String> modReadableNames) {
+		if (modVersions != null && modReadableNames != null) {
+			return getCompatibilityResult(new HandshakePayload(modIds, modVersions, modReadableNames), true);
+		}
+
+		// Older clients
+		for (VersionTrackedMod localMod : VersionTrackedMods.CACHED_VERSION_TRACKED_MODS) {
+			if (localMod.serverCompatibility().equalVersion() == null || !modIds.contains(localMod.modId())) continue;
+			VersionTrackedModImpl otherMod = new VersionTrackedModImpl(localMod.modId(), "unknown", localMod.modReadableName());
+			VersionCompatibility.Result result = VersionCompatibility.passes(localMod, otherMod, true);
+			if (!result.passes()) {
+				return result;
+			}
+		}
+		return VersionCompatibility.Result.PASS;
+	}
+
 	public static HandshakePayload getHandshakePayload() {
 		List<String> modIds = new ArrayList<>();
 		List<String> modVersions = new ArrayList<>();

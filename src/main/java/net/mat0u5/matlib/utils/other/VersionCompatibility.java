@@ -56,11 +56,6 @@ public record VersionCompatibility(String minVersion, String maxVersion, String 
 
 	private static Result passesOnServer(VersionCompatibility serverSideCompat, VersionTrackedModImpl clientSideMod) {
 		if (serverSideCompat.isAny()) return Result.PASS;
-		int clientModVersionInt = getModVersionInt(clientSideMod.modVersion());
-		Integer requiredMinVersionInt = getModVersionInt(serverSideCompat.minVersion);
-		Integer requiredMaxVersionInt = getModVersionInt(serverSideCompat.maxVersion);
-		if (requiredMinVersionInt == null) requiredMinVersionInt = -Integer.MAX_VALUE;
-		if (requiredMaxVersionInt == null) requiredMaxVersionInt = Integer.MAX_VALUE;
 
 		if (serverSideCompat.equalVersion != null && !serverSideCompat.equalVersion.equalsIgnoreCase(clientSideMod.modVersion())) {
 			String error = TextUtils.formatString(
@@ -71,7 +66,14 @@ public record VersionCompatibility(String minVersion, String maxVersion, String 
 			);
 			return Result.error(error);
 		}
-		else if (clientModVersionInt < requiredMinVersionInt) {
+
+		int clientModVersionInt = getModVersionInt(clientSideMod.modVersion());
+		Integer requiredMinVersionInt = getModVersionInt(serverSideCompat.minVersion);
+		Integer requiredMaxVersionInt = getModVersionInt(serverSideCompat.maxVersion);
+		if (requiredMinVersionInt == null) requiredMinVersionInt = -Integer.MAX_VALUE;
+		if (requiredMaxVersionInt == null) requiredMaxVersionInt = Integer.MAX_VALUE;
+
+		if (clientModVersionInt < requiredMinVersionInt) {
 			String error = TextUtils.formatString(
 					"[{} Mod] Client-Server version mismatch!\n" +
 							"Update the client version to {} or higher.",

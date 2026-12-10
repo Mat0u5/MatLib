@@ -1,3 +1,2 @@
-Added new config entries.
-Better config bounding settings.
-Bug fixes.
+Fixed searching in the config not showing categories.
+Improved pre-login version handling.
