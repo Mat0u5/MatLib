@@ -105,9 +105,11 @@ public abstract class DefaultScreen extends Screen {
     //~ renames_26_1_volatile
     @Override
     //? if <= 1.20 {
-    //public void extractBackground(GuiGraphicsExtractor context) {}
-    //?} else {
-    public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {}
+    /*public void extractBackground(GuiGraphicsExtractor context) {}
+    *///?} else if <= 26.3 {
+    /*public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float tickDelta) {}
+    *///?} else {
+    public void extractBackground(GuiGraphicsExtractor context) {}
     //?}
     //~ !renames_26_1_volatile
 
@@ -170,13 +172,23 @@ public abstract class DefaultScreen extends Screen {
 
     //~ renames_26_1_volatile
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    //? if <= 26.3 {
+    /*public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float tickDelta) {
+    *///?} else {
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
+    //?}
     //~ !renames_26_1_volatile
         this.renderBackground(context, mouseX, mouseY);
         this.render(context, mouseX, mouseY);
         if (allowCloseButton()) renderClose(context, mouseX, mouseY);
     //~ renames_26_1_volatile
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        //? if <= 26.3 {
+        /*super.extractRenderState(context, mouseX, mouseY, tickDelta);
+        *///?} else {
+        super.extractRenderState(context);
+        //?}
     }
     //~ !renames_26_1_volatile
 

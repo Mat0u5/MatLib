@@ -59,8 +59,8 @@ public final class ModBuiltInPacks {
                 def.title(),
                 def.required(),
                 //? if <= 1.20 {
-                //(name) -> new PathPackResources(name, path, true),
-                //?} else {
+                /^(name) -> new PathPackResources(name, path, true),
+                ^///?} else {
                 new PathPackResources.PathResourcesSupplier(path, true),
                 //?}
                 packType,

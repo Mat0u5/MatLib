@@ -52,17 +52,22 @@ public class ConfigListWidget extends ObjectSelectionList<ConfigListWidget.Confi
 
     //? if < 1.20.5 {
     /*@Override
-    public void renderList(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void renderList(GuiGraphicsExtractor context, int mouseX, int mouseY, float tickDelta) {
+    *///?} else if <= 26.3 {
+    /*@Override
+    //~ renames_26_1_volatile
+    protected void extractListItems(GuiGraphicsExtractor context, int mouseX, int mouseY, float tickDelta) {
+    //~ !renames_26_1_volatile
     *///?} else {
     @Override
-    //~ renames_26_1_volatile
-    protected void extractListItems(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-    //~ !renames_26_1_volatile
+    protected void extractListItems(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
+        float tickDelta = context.partialTicks();
     //?}
-
         //? if <= 1.21.2 {
-        //int maxScroll = getMaxScroll();
-        //?} else {
+        /*int maxScroll = getMaxScroll();
+        *///?} else {
         int maxScroll = maxScrollAmount();
         //?}
 
@@ -94,14 +99,18 @@ public class ConfigListWidget extends ObjectSelectionList<ConfigListWidget.Confi
                         mouseY >= currentY && mouseY < currentY + entryHeight;
 
                 //? if <= 1.21.6 {
-                //entry.render(context, i, currentY, entryLeft, entryWidth, entryHeight, mouseX, mouseY, hovered, delta);
-                //?} else {
+                /*entry.render(context, i, currentY, entryLeft, entryWidth, entryHeight, mouseX, mouseY, hovered, tickDelta);
+                *///?} else {
                 entry.setX(entryLeft);
                 entry.setY(currentY);
                 entry.setWidth(entryWidth);
                 entry.setHeight(entryHeight);
                 //~ renames_26_1_volatile
-                entry.extractContent(context, mouseX, mouseY, hovered, delta);
+                //? if <= 26.3 {
+                /*entry.extractContent(context, mouseX, mouseY, hovered, tickDelta);
+                *///?} else {
+                entry.extractContent(context, hovered);
+                //?}
                 //~ !renames_26_1_volatile
                 //?}
 
@@ -168,8 +177,8 @@ public class ConfigListWidget extends ObjectSelectionList<ConfigListWidget.Confi
 
     @Override
     //? if <= 1.21.2 {
-    //public int getMaxScroll() {
-    //?} else {
+    /*public int getMaxScroll() {
+    *///?} else {
     public int maxScrollAmount() {
     //?}
         int totalHeight = 0;
@@ -197,17 +206,21 @@ public class ConfigListWidget extends ObjectSelectionList<ConfigListWidget.Confi
     protected boolean scrollbarVisible() {
         return false;
     }
-    *///?} else {
-    @Override
+    *///?} else if <= 26.3 {
+    /*@Override
     protected boolean scrollable() {
         return false;
+    }
+    *///?} else {
+    @Override
+    protected void extractScrollbar(GuiGraphicsExtractor context) {
     }
     //?}
 
     @Override
     //? if <= 1.21.6 {
-    //public boolean mouseClicked(double mouseX, double mouseY, int button) {
-    //?} else {
+    /*public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    *///?} else {
     public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
         int mouseX = (int) click.x();
         int mouseY = (int) click.y();
@@ -219,8 +232,8 @@ public class ConfigListWidget extends ObjectSelectionList<ConfigListWidget.Confi
         }
 
         //? if <= 1.21.2 {
-        //int maxScroll = getMaxScroll();
-         //?} else {
+        /*int maxScroll = getMaxScroll();
+         *///?} else {
         int maxScroll = maxScrollAmount();
         //?}
 
@@ -244,8 +257,8 @@ public class ConfigListWidget extends ObjectSelectionList<ConfigListWidget.Confi
                 setFocused(entry);
                 entry.getConfigEntry().setFocused(true);
                 //? if <= 1.21.6 {
-                //return entry.mouseClicked(mouseX, mouseY, button);
-                //?} else {
+                /*return entry.mouseClicked(mouseX, mouseY, button);
+                *///?} else {
                 return entry.mouseClicked(click, doubled);
                 //?}
             }
@@ -272,8 +285,8 @@ public class ConfigListWidget extends ObjectSelectionList<ConfigListWidget.Confi
             return true;
         } else if (button == InputConstants.MOUSE_BUTTON_LEFT && this.scrolling) {
             //? if <= 1.21.2 {
-            //int maxScroll = getMaxScroll();
-            //?} else {
+            /^int maxScroll = getMaxScroll();
+            ^///?} else {
             int maxScroll = maxScrollAmount();
             //?}
 
@@ -318,8 +331,8 @@ public class ConfigListWidget extends ObjectSelectionList<ConfigListWidget.Confi
 
     public double getScrolledAmount() {
         //? if <= 1.21.2 {
-        //return getScrollAmount();
-        //?} else {
+        /*return getScrollAmount();
+        *///?} else {
         return scrollAmount();
         //?}
     }
@@ -400,12 +413,19 @@ public class ConfigListWidget extends ObjectSelectionList<ConfigListWidget.Confi
             return configEntry.charTyped(chr, modifiers);
         }
         *///?} else {
-        @Override
+
+        //? if <= 26.3 {
+        /*@Override
         //~ renames_26_1_volatile
         public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
         //~ !renames_26_1_volatile
             configEntry.render(context, this.getX(), this.getY(), this.getWidth(), this.getHeight(), mouseX, mouseY, hovered, tickDelta);
         }
+        *///?} else {
+        public void extractContent(GuiGraphicsExtractor context, boolean hovered) {
+            configEntry.render(context, this.getX(), this.getY(), this.getWidth(), this.getHeight(), context.mouseX(), context.mouseY(), hovered, context.partialTicks());
+        }
+        //?}
 
         @Override
         public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {

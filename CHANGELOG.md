@@ -1,3 +1,1 @@
-Added new config entries.
-Better config bounding settings.
-Bug fixes.
+Updated to Minecraft 26.4

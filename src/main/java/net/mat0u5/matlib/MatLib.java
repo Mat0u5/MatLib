@@ -24,16 +24,16 @@ import java.util.UUID;
 //? fabric {
 import net.mat0u5.matlib.platform.fabric.FabricPlatform;
 //?} neoforge {
-//import net.mat0u5.matlib.platform.neoforge.NeoforgePlatform;
- //?} forge {
-//import net.mat0u5.matlib.platform.forge.ForgePlatform;
-//?}
+/*import net.mat0u5.matlib.platform.neoforge.NeoforgePlatform;
+ *///?} forge {
+/*import net.mat0u5.matlib.platform.forge.ForgePlatform;
+*///?}
 
 public class MatLib {
 
 	public static volatile DebugOptions DEBUG = DebugOptions.STABLE;
 	public static final String MOD_ID = "matlib";
-	public static final String MOD_VERSION = "1.0.2";
+	public static final String MOD_VERSION = "1.0.2.1";
 	public static final String MOD_FRIENDLY_NAME = "MatLib";
 	public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
 	private static final Platform PLATFORM = createPlatformInstance();
@@ -88,10 +88,10 @@ public class MatLib {
 		//? fabric {
 		return new FabricPlatform();
 		//?} neoforge {
-		//return new NeoforgePlatform();
-		 //?} forge {
-		//return new ForgePlatform();
-		//?}
+		/*return new NeoforgePlatform();
+		 *///?} forge {
+		/*return new ForgePlatform();
+		*///?}
 	}
 
 	public static void setServer(MinecraftServer server) {
