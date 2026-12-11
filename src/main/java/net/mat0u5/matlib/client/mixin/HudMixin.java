@@ -49,10 +49,14 @@ public class HudMixin {
     ^///?} else if <= 1.21.11 {
     /^@Inject(method = "render", at = @At(value = "RETURN"))
     public void renderPost(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
-    ^///?} else {
-    @Inject(method = "extractRenderState", at = @At(value = "RETURN"))
+    ^///?} else if <= 26.3 {
+    /^@Inject(method = "extractRenderState", at = @At(value = "RETURN"))
     public void renderPost(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
-    //?}
+    ^///?} else {
+	@Inject(method = "extractRenderState", at = @At(value = "RETURN"))
+	public void renderPost(GuiGraphicsExtractor guiGraphics, CallbackInfo ci) {
+		DeltaTracker deltaTracker = guiGraphics.deltaTracker();
+	//?}
 *///?} else {
 	//? if <= 1.20.5 {
     /*@Inject(method = "render", at = @At(value = "TAIL"))
