@@ -741,5 +741,11 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 			replace ("EntityType.", "EntityTypes.")
 			replace ("EntityType.Builder", "EntityType.Builder")
 		}
+		stonecutter.replacements.string(stonecutter.eval(stonecutter.current.version, ">=26.4"), "!renames_26_4") {
+			replace ("net.minecraft.client.renderer.RenderPipelines", "net.minecraft.client.renderer.pipeline.RenderPipelines")
+			replace ("net.minecraft.client.renderer.pipeline.RenderPipelines", "net.minecraft.client.gui.GuiPipeline")
+			replace ("RenderPipelines.GUI_TEXTURED", "GuiPipeline.TEXTURED")
+			replace ("RenderPipelines.VIGNETTE", "GuiPipeline.VIGNETTE")
+		}
 	}
 }

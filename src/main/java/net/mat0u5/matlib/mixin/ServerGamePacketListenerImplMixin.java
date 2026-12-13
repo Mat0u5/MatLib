@@ -16,6 +16,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import net.mat0u5.matlib.network.NetworkHandlerServer;
 import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
 //?}
+//? if >= 26.4 {
+import net.mat0u5.matlib.MatLib;
+//?}
+//? if neoforge || >= 26.4 {
+import net.mat0u5.matlib.network.NetworkHandlerCommon;
+//?}
+//? if neoforge && >= 26.4 {
+/*import net.neoforged.neoforge.network.registration.NetworkRegistry;
+*///?}
 //? if <= 1.21.6 {
 /*import net.mat0u5.matlib.entity.fakeplayer.FakeServerPlayer;
 import net.mat0u5.matlib.utils.player.PlayerUtils;
@@ -29,8 +38,8 @@ import java.util.Set;
 import net.minecraft.world.entity.PositionMoveRotation;
 *///?}
 //? if <= 1.20.5 {
-//import net.minecraft.network.chat.Component;
- //?} else {
+/*import net.minecraft.network.chat.Component;
+ *///?} else {
 import net.minecraft.network.DisconnectionDetails;
 //?}
 //? if >= 26.1 {
@@ -50,8 +59,8 @@ public class ServerGamePacketListenerImplMixin {
 
 	@Inject(method = "onDisconnect", at = @At("HEAD"))
 	//? if <= 1.20.5 {
-	//private void onDisconnect(Component details, CallbackInfo ci) {
-	//?} else {
+	/*private void onDisconnect(Component details, CallbackInfo ci) {
+	*///?} else {
 	private void onDisconnect(DisconnectionDetails details, CallbackInfo ci) {
 	//?}
 		ServerPlayerEvents.DISCONNECT.invoker().onDisconnect(details, this.player);
@@ -99,10 +108,30 @@ public class ServerGamePacketListenerImplMixin {
 	}
 	*///?}
 
-	//? if >= 1.20.5 {
+//? if >= 1.20.5 {
 	@Inject(method = "handleCustomPayload", at = @At("HEAD"), cancellable = true)
 	private void onHandlePayload(ServerboundCustomPayloadPacket packet, CallbackInfo ci) {
-		NetworkHandlerServer.onCustomPayload(packet.payload(), this.player);
-	}
+	//? if !neoforge && <= 26.3 {
+		/*NetworkHandlerServer.onCustomPayload(packet.payload(), this.player);
+	*///?} else {
+		if (NetworkHandlerCommon.getPayload(packet.payload().type().id()) != null) {
+			NetworkHandlerServer.onCustomPayload(packet.payload(), this.player);
+			ci.cancel();
+		}
+		//? if neoforge && <= 26.3 {
+		/*else {
+			NetworkHandlerServer.onCustomPayload(packet.payload(), this.player);
+		}
+		*///?} else if neoforge {
+		/*else if (NetworkRegistry.isModdedPayload(packet.payload()) || (MatLib.server != null && MatLib.server.isSameThread())) {
+			NetworkHandlerServer.onCustomPayload(packet.payload(), this.player);
+		}
+		*///?} else {
+		else if (MatLib.server != null && MatLib.server.isSameThread()) {
+			NetworkHandlerServer.onCustomPayload(packet.payload(), this.player);
+		}
+		//?}
 	//?}
+	}
+//?}
 }

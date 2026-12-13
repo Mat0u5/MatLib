@@ -9,7 +9,6 @@ import net.mat0u5.matlib.network.packets.TexturePayload;
 import net.mat0u5.matlib.utils.other.IdentifierHelper;
 import net.mat0u5.matlib.utils.resource.SyncedTextureFolder;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Nullable;
@@ -17,6 +16,13 @@ import org.jetbrains.annotations.Nullable;
 import java.io.ByteArrayInputStream;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+
+//? if <= 26.3 {
+/*import net.minecraft.client.renderer.texture.DynamicTexture;
+*///?} else {
+import net.minecraft.client.renderer.texture.TextureResources;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+//?}
 
 @AutoService(RegistrableClient.class)
 public class SyncedTexturesClient implements RegistrableClient {
@@ -55,12 +61,18 @@ public class SyncedTexturesClient implements RegistrableClient {
 			}
 
 			//? if <= 1.21.4 {
-			//DynamicTexture texture = new DynamicTexture(image);
-			//?} else {
-			DynamicTexture texture = new DynamicTexture(() -> name, image);
+			/*DynamicTexture texture = new DynamicTexture(image);
+			*///?} else if <= 26.3 {
+			/*DynamicTexture texture = new DynamicTexture(() -> name, image);
+			*///?} else {
+			TextureResources texture = TextureResources.from2dImage(() -> name, image);
 			//?}
 			removeTexture(folderId, name);
-			Minecraft.getInstance().getTextureManager().register(textureId, texture);
+			//? if <= 26.3 {
+			/*Minecraft.getInstance().getTextureManager().register(textureId, texture);
+			*///?} else {
+			Minecraft.getInstance().getTextureManager().registerProvider(textureId, new ExternalTextureProvider(texture));
+			//?}
 			textures.computeIfAbsent(folderId, key -> new ConcurrentHashMap<>()).put(name, textureId);
 			MatLib.LOGGER.info("Added texture '{}'", textureId);
 		} catch (Exception e) {

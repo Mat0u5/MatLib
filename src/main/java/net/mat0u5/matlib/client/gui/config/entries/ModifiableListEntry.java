@@ -48,7 +48,11 @@ public abstract class ModifiableListEntry extends EmptyConfigEntry {
         deleteEntryButton.setX(x+5);
         deleteEntryButton.setY(y+2);
         //~ renames_26_1_volatile
-        deleteEntryButton.extractRenderState(context, mouseX, mouseY, tickDelta);
+        //? if <= 26.3 {
+        /*deleteEntryButton.extractRenderState(context, mouseX, mouseY, tickDelta);
+        *///?} else {
+        deleteEntryButton.extractRenderState(context);
+        //?}
         //~ !renames_26_1_volatile
     }
 
@@ -59,7 +63,11 @@ public abstract class ModifiableListEntry extends EmptyConfigEntry {
         addEntryButton.setY(y+2);
         if (isLast()) {
             //~ renames_26_1_volatile
-            addEntryButton.extractRenderState(context, mouseX, mouseY, tickDelta);
+            //? if <= 26.3 {
+            /*addEntryButton.extractRenderState(context, mouseX, mouseY, tickDelta);
+            *///?} else {
+            addEntryButton.extractRenderState(context);
+            //?}
             //~ !renames_26_1_volatile
         }
     }
