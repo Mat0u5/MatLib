@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import net.minecraft.core.WritableRegistry;
 //?}
 
-@Mixin(EntityRenderers.class)
+@Mixin(value = EntityRenderers.class, priority = 1)
 @MixinEnvironment(value = "client", type = MixinEnvironment.Env.CLIENT)
 public class EntityRenderersMixin {
 //? if <= 26.3 {
