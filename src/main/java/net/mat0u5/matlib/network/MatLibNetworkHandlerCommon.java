@@ -20,14 +20,29 @@ public class MatLibNetworkHandlerCommon {
 		if (modIds.size() != modReadableNames.size()) return VersionCompatibility.Result.PASS;
 		int modsLength = modIds.size();
 
+		List<VersionCompatibility.Result> results = new ArrayList<>();
 		for (VersionTrackedMod localMod : VersionTrackedMods.CACHED_VERSION_TRACKED_MODS) {
 			for (int i = 0; i < modsLength; i++) {
 				VersionTrackedModImpl otherMod = new VersionTrackedModImpl(modIds.get(i), modVersions.get(i), modReadableNames.get(i));
-				VersionCompatibility.Result result = VersionCompatibility.passes(localMod, otherMod, isServer);
-				if (!result.passes()) return result;
+				results.add(VersionCompatibility.passes(localMod, otherMod, isServer));
 			}
 		}
-		return VersionCompatibility.Result.PASS;
+		return VersionCompatibility.Result.combine(results);
+	}
+
+	public static VersionCompatibility.Result getPreLoginCompatibilityResult(List<String> modIds, List<String> modVersions, List<String> modReadableNames) {
+		if (modVersions != null && modReadableNames != null) {
+			return getCompatibilityResult(new HandshakePayload(modIds, modVersions, modReadableNames), true);
+		}
+
+		// Older clients
+		List<VersionCompatibility.Result> results = new ArrayList<>();
+		for (VersionTrackedMod localMod : VersionTrackedMods.CACHED_VERSION_TRACKED_MODS) {
+			if (localMod.serverCompatibility().equalVersion() == null || !modIds.contains(localMod.modId())) continue;
+			VersionTrackedModImpl otherMod = new VersionTrackedModImpl(localMod.modId(), "unknown", localMod.modReadableName());
+			results.add(VersionCompatibility.passes(localMod, otherMod, true));
+		}
+		return VersionCompatibility.Result.combine(results);
 	}
 
 	public static HandshakePayload getHandshakePayload() {

@@ -16,7 +16,6 @@ import net.mat0u5.matlib.network.packets.HandshakePayload;
 import net.mat0u5.matlib.utils.other.IdentifierHelper;
 import net.mat0u5.matlib.utils.other.TextUtils;
 import net.mat0u5.matlib.utils.other.VersionCompatibility;
-import net.mat0u5.matlib.utils.other.VersionTrackedMods;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.Connection;
 import net.minecraft.network.FriendlyByteBuf;
@@ -66,11 +65,13 @@ public class MatLibNetworkHandlerClient implements RegistrableClient {
 
 		if (id.equals(IdentifierHelper.matlib(MatLibNetworkHandlerServer.preLoginPacketID))) {
 			FriendlyByteBuf responseBuf = new FriendlyByteBuf(Unpooled.buffer());
+			HandshakePayload handshake = MatLibNetworkHandlerCommon.getHandshakePayload();
 			responseBuf.writeBoolean(true);
-			List<String> modIds = VersionTrackedMods.getTrackedModIds();
-			responseBuf.writeInt(modIds.size());
-			for (String str : modIds) {
-				responseBuf.writeUtf(str);
+			for (List<String> list : List.of(handshake.modIds(), handshake.modVersions(), handshake.modReadableNames())) {
+				responseBuf.writeInt(list.size());
+				for (String str : list) {
+					responseBuf.writeUtf(str);
+				}
 			}
 
 			//? if <= 1.20 {

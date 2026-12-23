@@ -4,6 +4,9 @@ import net.mat0u5.matlib.MatLib;
 import net.mat0u5.matlib.services.VersionTrackedMod;
 import net.mat0u5.matlib.utils.interfaces.VersionTrackedModImpl;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public record VersionCompatibility(String minVersion, String maxVersion, String equalVersion) {
 	public static class Result {
 		public static Result PASS = new Result(null);
@@ -14,6 +17,16 @@ public record VersionCompatibility(String minVersion, String maxVersion, String 
 
 		public static Result error(String error) {
 			return new Result(error);
+		}
+
+		public static Result combine(List<Result> results) {
+			List<String> errors = new ArrayList<>();
+			for (Result result : results) {
+				if (result == null || result.passes() || errors.contains(result.error)) continue;
+				errors.add(result.error);
+			}
+			if (errors.isEmpty()) return PASS;
+			return new Result(String.join("\n\n", errors));
 		}
 
 		public boolean passes() {
@@ -56,11 +69,6 @@ public record VersionCompatibility(String minVersion, String maxVersion, String 
 
 	private static Result passesOnServer(VersionCompatibility serverSideCompat, VersionTrackedModImpl clientSideMod) {
 		if (serverSideCompat.isAny()) return Result.PASS;
-		int clientModVersionInt = getModVersionInt(clientSideMod.modVersion());
-		Integer requiredMinVersionInt = getModVersionInt(serverSideCompat.minVersion);
-		Integer requiredMaxVersionInt = getModVersionInt(serverSideCompat.maxVersion);
-		if (requiredMinVersionInt == null) requiredMinVersionInt = -Integer.MAX_VALUE;
-		if (requiredMaxVersionInt == null) requiredMaxVersionInt = Integer.MAX_VALUE;
 
 		if (serverSideCompat.equalVersion != null && !serverSideCompat.equalVersion.equalsIgnoreCase(clientSideMod.modVersion())) {
 			String error = TextUtils.formatString(
@@ -71,7 +79,14 @@ public record VersionCompatibility(String minVersion, String maxVersion, String 
 			);
 			return Result.error(error);
 		}
-		else if (clientModVersionInt < requiredMinVersionInt) {
+
+		int clientModVersionInt = getModVersionInt(clientSideMod.modVersion());
+		Integer requiredMinVersionInt = getModVersionInt(serverSideCompat.minVersion);
+		Integer requiredMaxVersionInt = getModVersionInt(serverSideCompat.maxVersion);
+		if (requiredMinVersionInt == null) requiredMinVersionInt = -Integer.MAX_VALUE;
+		if (requiredMaxVersionInt == null) requiredMaxVersionInt = Integer.MAX_VALUE;
+
+		if (clientModVersionInt < requiredMinVersionInt) {
 			String error = TextUtils.formatString(
 					"[{} Mod] Client-Server version mismatch!\n" +
 							"Update the client version to {} or higher.",

@@ -178,16 +178,7 @@ public class PlayerUtils implements RegistrableServer {
 	}
 
 	public static void sendTitle(ServerPlayer player, Component title, int fadeIn, int stay, int fadeOut) {
-		if (server == null) return;
-		if (player == null) return;
-		if (!player.isAlive()) {
-			DefaultTaskScheduler.scheduleTask(5, () -> sendTitle(getPlayer(player.getUUID()), title, fadeIn, stay, fadeOut));
-			return;
-		}
-		ClientboundSetTitlesAnimationPacket fadePacket = new ClientboundSetTitlesAnimationPacket(fadeIn, stay, fadeOut);
-		player.connection.send(fadePacket);
-		ClientboundSetTitleTextPacket titlePacket = new ClientboundSetTitleTextPacket(title);
-		player.connection.send(titlePacket);
+		sendTitleWithSubtitle(player, title, Component.empty(), fadeIn, stay, fadeOut);
 	}
 
 	public static void sendTitleToPlayers(Collection<ServerPlayer> players, Component title, int fadeIn, int stay, int fadeOut) {
