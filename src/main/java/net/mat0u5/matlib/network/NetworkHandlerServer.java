@@ -88,7 +88,7 @@ public class NetworkHandlerServer {
         /*//? if <= 1.20.3 {
 		/^String packetModId = id.getNamespace();
 		if (!packetModId.equals("minecraft") && id != HandshakePayload.ID) {
-           if (!wasHandshakeSuccessful(player, packetModId)) {
+           if (!wasHandshakeSuccessful(player, packetModId) && !wasPreLoginHandshakeSuccessful(player.getUUID(), packetModId)) {
                MatLib.DEBUG.network.droppedPackets.log("[PACKET_SERVER -> {}] Dropped {}, client has no handshake for {}", player, id, packetModId);
                return;
            }
